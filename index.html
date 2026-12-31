@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#8fd3e8" />
+    <meta name="description" content="Mandi Sungai — Cuti Kat Kampung. Game 3D kampung Malaysia: memancing, mandi sungai, menyelam, memanggang ikan dan main congkak, batu seremban, guli serta baling selipar." />
+    <meta property="og:title" content="Mandi Sungai — Cuti Kat Kampung" />
+    <meta property="og:description" content="Jom balik kampung: pancing ikan, mandi sungai, menyelam cari harta dasar, dan panggang hasil tangkapan masa senja." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/mandi-sungai-game/favicon.svg" type="image/svg+xml" />
+    <title>Mandi Sungai — Cuti Kat Kampung</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: #8fd3e8; }
+      #mandi-loading {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px;
+        background: linear-gradient(to bottom, #aee3f5, #8fd3e8 55%, #5fb8d8);
+        font-family: system-ui, sans-serif; color: #2d2418; text-align: center;
+        padding: 24px; box-sizing: border-box; z-index: 9999;
+      }
+      #mandi-loading .title { font-size: 34px; font-weight: 800; color: #14665e; }
+      #mandi-loading .sub { font-size: 15px; font-weight: 600; color: #3d5a52; max-width: 340px; }
+      #mandi-loading .spin {
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 5px solid rgba(20,102,94,0.25); border-top-color: #14665e;
+        animation: mandi-spin 0.9s linear infinite;
+      }
+      @keyframes mandi-spin { to { transform: rotate(360deg); } }
+      #mandi-loading button {
+        display: none; border: 0; cursor: pointer; border-radius: 999px;
+        background: #1a9e8f; color: #fff; font-size: 16px; font-weight: 800;
+        padding: 12px 28px; box-shadow: 0 6px 18px rgba(20,102,94,0.35);
+      }
+      #mandi-loading .err { display: none; font-size: 12px; color: #8a3b2e; max-width: 420px; word-break: break-word; }
+    </style>
+    <script type="module" crossorigin src="/mandi-sungai-game/assets/index-BLlv3zKo.js"></script>
+    <link rel="stylesheet" crossorigin href="/mandi-sungai-game/assets/index-CCBeNCy7.css">
+  </head>
+  <body>
+    <div id="root">
+      <!-- Loading fallback: shown instantly, replaced when React mounts.
+           If the JS bundle fails to load/run,
+           the watchdog below turns this into a clear error + retry instead
+           of a silent blank blue screen. -->
+      <div id="mandi-loading" role="status" aria-label="Memuatkan Mandi Sungai">
+        <div class="title">Mandi Sungai</div>
+        <div class="spin" aria-hidden="true"></div>
+        <div class="sub" id="mandi-loading-sub">Memuatkan kampung… sekejap ya.</div>
+        <div class="err" id="mandi-loading-err"></div>
+        <button type="button" id="mandi-loading-retry" onclick="window.location.reload()">Cuba Lagi</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var lastError = "";
+        window.addEventListener("error", function (e) {
+          if (e && e.message) lastError = String(e.message);
+        }, true);
+        window.setTimeout(function () {
+          if (window.__mandiMounted) return;
+          var sub = document.getElementById("mandi-loading-sub");
+          var err = document.getElementById("mandi-loading-err");
+          var btn = document.getElementById("mandi-loading-retry");
+          var spin = document.querySelector("#mandi-loading .spin");
+          if (spin) spin.style.display = "none";
+          if (sub) sub.textContent = "Alamak, game tak dapat dimuatkan. Cuba tekan Cuba Lagi, atau buka link ini dalam browser lain.";
+          if (err && lastError) { err.textContent = lastError; err.style.display = "block"; }
+          if (btn) btn.style.display = "block";
+        }, 15000);
+      })();
+    </script>
+  </body>
+</html>
